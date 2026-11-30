@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Admin Dashboard - CampusChoice Voting System</title>
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Roboto:wght@400&display=swap" rel="stylesheet">
+	<style>
+		/* General Styles */
+		body {
+			font-family: 'Roboto', sans-serif;
+			margin: 0;
+			padding: 20px;
+			background-color: #f1f5f9;
+			color: #333;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+
+		/* Header Styles */
+		header {
+			background-color: #3b4cb8;
+			padding: 20px 30px;
+			color: white;
+			text-align: center;
+			border-radius: 12px;
+			width: 100%;
+			max-width: 1200px;
+			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+		}
+
+		header h1 {
+			font-size: 36px;
+			font-family: 'Montserrat', sans-serif;
+			margin: 0;
+		}
+
+		header p {
+			font-size: 18px;
+			font-weight: 600;
+			margin-top: 5px;
+		}
+
+		/* Profile Section */
+		.profile {
+			display: flex;
+			align-items: center;
+			background-color: white;
+			padding: 20px;
+			border-radius: 12px;
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+			margin-bottom: 30px;
+			width: 100%;
+			max-width: 1200px;
+			transition: transform 0.3s ease;
+		}
+
+		.profile:hover {
+			transform: translateY(-8px);
+		}
+
+		.profile img {
+			width: 80px;
+			height: 80px;
+			border-radius: 50%;
+			margin-right: 20px;
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+		}
+
+		.profile-info h2 {
+			font-size: 28px;
+			color: #3b4cb8;
+			font-family: 'Montserrat', sans-serif;
+			margin: 0;
+		}
+
+		.profile-info p {
+			font-size: 18px;
+			color: #777;
+		}
+
+		/* Button Styles */
+		.button {
+			padding: 15px 30px;
+			background-color: #3b4cb8;
+			color: white;
+			border: none;
+			cursor: pointer;
+			margin-top: 15px;
+			font-size: 18px;
+			border-radius: 10px;
+			transition: background-color 0.3s ease, transform 0.2s ease;
+		}
+
+		.button:hover {
+			background-color: #2a3d8e;
+			transform: scale(1.05);
+		}
+
+		/* Section Styles */
+		.section {
+			margin-bottom: 50px;
+			width: 100%;
+			max-width: 1200px;
+		}
+
+		.section-title {
+			font-size: 26px;
+			margin-bottom: 25px;
+			color: #3b4cb8;
+			font-weight: bold;
+			font-family: 'Montserrat', sans-serif;
+		}
+
+		/* Card Layout */
+		.container {
+			display: flex;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 30px;
+			margin-top: 30px;
+		}
+
+		.card {
+			background-color: white;
+			padding: 25px;
+			width: 30%;
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+			margin-bottom: 20px;
+			border-radius: 12px;
+			text-align: center;
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+		}
+
+		.card:hover {
+			transform: translateY(-8px);
+			box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
+		}
+
+		.card .icon {
+			font-size: 40px;
+			color: #3b4cb8;
+			margin-bottom: 15px;
+		}
+
+		.card button {
+			width: 100%;
+			padding: 15px;
+			background-color: #3b4cb8;
+			color: white;
+			font-size: 16px;
+			border: none;
+			border-radius: 8px;
+			transition: background-color 0.3s ease, transform 0.2s ease;
+		}
+
+		.card button:hover {
+			background-color: #2a3d8e;
+			transform: scale(1.05);
+		}
+
+		/* Footer Styles */
+		footer {
+			background-color: #3b4cb8;
+			color: white;
+			padding: 20px;
+			text-align: center;
+			width: 100%;
+			max-width: 1200px;
+			border-radius: 12px;
+			margin-top: 50px;
+		}
+
+		footer p {
+			margin: 0;
+			font-size: 14px;
+		}
+
+		/* Responsive Design */
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+				align-items: center;
+			}
+
+			.card {
+				width: 80%;
+			}
+
+			.profile {
+				flex-direction: column;
+				align-items: center;
+				text-align: center;
+			}
+
+			.profile img {
+				margin-bottom: 15px;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<!-- Header Section -->
+	<header>
+		<h1>CampusChoice Voting System</h1>
+		<p>Admin Dashboard</p>
+		<ul>
+		<li><a href="index.html">Home</a></li>
+		<li><a href="admin_report.html">Report</a></li>
+		</ul>
+	</header>
+
+	<!-- Profile Section -->
+	<div class="profile">
+		<img src="images/adminlogo.jpg" alt="Admin Profile Picture">
+		<div class="profile-info">
+			<h2 id="adminName">Admin Name</h2>
+			<p id="adminRole">Role: Administrator</p>
+		</div>
+	</div>
+
+	<!-- Main Content Section -->
+	<div class="section">
+		<div class="section-title">Quick Links</div>
+		<div class="container">
+			<div class="card">
+				<!-- Manage Users Card -->
+				<div class="icon">👤</div>
+				<button class="button" onclick="window.location.href='user_management.html'">Manage Users</button>
+			</div>
+			<div class="card">
+				<!-- Manage Elections Card -->
+				<div class="icon">🗳️</div>
+				<button class="button" onclick="window.location.href='elections.html'">Manage Elections</button>
+			</div>
+			<div class="card">
+				<!-- View Results Card -->
+				<div class="icon">📊</div>
+				<button class="button" onclick="window.location.href='admin_report.html'">View Voting Statistics</button>
+			</div>
+			<!-- Add Candidate Card -->
+			<div class="card">
+				<div class="icon">➕</div>
+				<button class="button" onclick="window.location.href='add_candidate.html'">Add Candidate</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Footer Section -->
+	<footer>
+		<p>&copy; 2024 CampusChoice Voting System. All Rights Reserved.</p>
+	</footer>
+
+	<script>
+		// Retrieve token from sessionStorage
+		const token = sessionStorage.getItem('authToken');
+
+		if (!token) {
+			// Redirect to login page if no token is found
+			window.location.href = 'admin-login.html';
+		} else {
+			// Verify the token with the backend
+			fetch('http://localhost:3003/admin-dashboard', {
+				method: 'GET',
+				headers: {
+					'Authorization': 'Bearer ' + token
+				}
+			})
+			.then(response => response.json())
+			.then(data => {
+				if (data.message) {
+					// If we received the message 'Welcome to the Admin Dashboard'
+					document.getElementById('adminName').textContent = data.user.username;  // Set admin's name
+					document.getElementById('adminRole').textContent = `Role: ${data.user.role || 'Administrator'}`;
+				} else {
+					// If token verification failed, redirect to login page
+					window.location.href = 'admin-login.html';
+				}
+			})
+			.catch(error => {
+				console.error('Error verifying token:', error);
+				// Redirect to login page in case of any error
+				window.location.href = 'admin-login.html';
+			});
+		}
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winner Info</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('\images\cong.jpg'); /* Use a congratulatory image */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; /* Full viewport height */
+            text-align: center;
+            flex-direction: column;
+        }
+
+        /* Header Styling */
+        .header {
+            background-color: rgba(58, 160, 243, 0.9);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Navigation Styles */
+        .nav-links {
+            list-style-type: none;
+            padding: 0;
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links li {
+            display: inline;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #0056b3;
+        }
+
+        /* Footer Styling */
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* Main Content Section */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.85); /* Light white background for content */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            text-align: center;
+            margin-top: 120px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        /* Fade-in animation for smooth loading */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Main Title */
+        .container h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Winner Info Box */
+        .winner-info {
+            background-color: #FFFAF0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .winner-info h3 {
+            color: #eb0915;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .winner-info p {
+            margin: 20px 0;
+        }
+
+        /* Highlighted Text */
+        .winner-info strong {
+            color: #007BFF;
+            font-weight: bold;
+        }
+
+        /* Congratulatory Quote Styling */
+        .quote {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #f54f35;
+            margin: 20px 0;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            .container h2 {
+                font-size: 2rem;
+            }
+            button {
+                padding: 12px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <h1>Celebrating the Winner</h1>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">User-Dashboard</a></li>
+    </ul>
+
+    <!-- Main Content Section -->
+    <div class="container">
+        <h2>Winner Information</h2>
+
+        <!-- Congratulatory Quote -->
+        <div class="quote">
+            <p>“Victory belongs to those who believe in it the most and believe in it the longest.”</p>
+        </div>
+
+        <div id="winner-info" class="winner-info">
+            <p>Loading winner data...</p>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer">
+        <p>&copy; 2025 CampusChoice. All rights reserved.</p>
+    </div>
+
+    <script>
+        // Function to fetch winner information from the backend API
+        const fetchWinnerInfo = async () => {
+            const winnerInfoDiv = document.getElementById('winner-info');
+            try {
+                const response = await fetch('http://localhost:3026/api/winner');
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch winner information');
+                }
+                
+                const data = await response.json();
+        
+                if (data.message) {
+                    winnerInfoDiv.innerHTML = `<p>${data.message}</p>`;
+                } else {
+                    winnerInfoDiv.innerHTML = ` 
+                        <h3><strong>Candidate Id:</strong> ${data.studentId}</h3>
+                        <h3><strong>Candidate:</strong> ${data.name}</h3>
+                        <p><strong>Department:</strong> ${data.department}</p>
+                        <p><strong>Position:</strong> ${data.position}</p>
+                        <p><strong>Slogan:</strong> ${data.slogan}</p>
+                        <p><strong>Votes:</strong> ${data.vote_count}</p>
+                    `;
+                }
+            } catch (error) {
+                winnerInfoDiv.innerHTML = `<p>Error: ${error.message}</p>`;
+            }
+        };
+        
+        // Initial fetch on page load
+        window.onload = fetchWinnerInfo;
+    </script>
+</body>
+</html>

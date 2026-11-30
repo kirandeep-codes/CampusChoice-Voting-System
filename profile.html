@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>User Profile - CampusChoice Voting System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fafafa;
+            color: #333;
+            margin: 0;
+        }
+
+        header {
+            background-color: #0e0884;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 26px;
+        }
+
+        .profile-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .profile {
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .profile h2 {
+            font-size: 32px;
+            color: #0e0884;
+        }
+
+        .profile p {
+            font-size: 18px;
+        }
+
+        .logout-btn {
+            background-color: #060d70;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #004d00;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CampusChoice Voting System</h1>
+    </header>
+
+    <div class="profile-container">
+        <div id="profile" class="profile">
+            <h2>Loading profile...</h2>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+
+    <script>
+        // Function to load user profile
+        const loadUserProfile = async () => {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = 'login.html';  // Redirect to login if no token found
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3014/profile', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                    },
+                });
+
+                if (response.ok) {
+                    const profileData = await response.json();
+                    document.getElementById('profile').innerHTML = `
+                    <h2>userId: ${profileData.userId}</h2>    
+                    <h2>Name: ${profileData.full_name}</h2>
+                        
+                        <p>Email: ${profileData.email}</p>
+                        <p>Phone: ${profileData.phone}</p>
+                        <p>StudentId: ${profileData.student_id}</p>
+                    `;
+                } else if (response.status === 401) {
+                    // Token expired or invalid
+                    localStorage.removeItem('authToken');
+                    window.location.href = 'login.html';  // Redirect to login page
+                } else {
+                    document.getElementById('profile').innerHTML = '<p>Failed to load profile</p>';
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                document.getElementById('profile').innerHTML = '<p>An error occurred while loading the profile.</p>';
+            }
+        };
+
+        // Logout function to clear the token and redirect to login page
+        const logout = () => {
+            localStorage.removeItem('authToken');
+            window.location.href = 'login.html';  // Redirect to login after logging out
+        };
+
+        // Attach the logout function to the button
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        // Load the profile when the page is loaded
+        loadUserProfile();
+    </script>
+
+</body>
+</html>

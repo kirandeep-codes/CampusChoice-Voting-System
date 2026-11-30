@@ -1,0 +1,34 @@
+{
+  "name": "campuschoice-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "startAll": "concurrently \"node add-user.js\" \"node addnewusers.js\" \"node admin-login.js\" \"node candidate.js\" \"node electmanage.js\" \"node admin-hashpassword.js\" \"node hashpassword.js\" \"node login.js\" \"node register.js\" \"node profile.js\" \"node result.js\" \"node supelection.js\" \"node user-dashboard.js\" \"node usermanage.js\" \"node vote.js\" \"node contact.js\" \"node report.js\" \"node admin_report.js\" ",
+    "dev": "concurrently \"nodemon server.js\" \"npm run startAll\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "jsonwebtoken": "^9.0.2",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.12.0",
+    "socket.io": "^4.8.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "nodemon": "^3.1.9"
+  },
+  "description": ""
+}

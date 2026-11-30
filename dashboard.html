@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CampusChoice Dashboard</title>
+	<style>
+		body {
+			font-family: 'Poppins', Arial, sans-serif;
+			background-color: #f0f4f8;
+			color: #333;
+			line-height: 1.6;
+		}
+
+		header {
+			background: #2C3E50;
+			color: white;
+			padding: 25px 40px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+		}
+
+		header .logo img {
+			width: 140px;
+			height: auto;
+		}
+
+		header nav ul {
+			list-style: none;
+			display: flex;
+			gap: 40px;
+		}
+
+		header nav ul li a {
+			color: white;
+			text-decoration: none;
+			font-size: 1.1rem;
+			font-weight: 600;
+			text-transform: uppercase;
+			padding: 10px 20px;
+			border-radius: 6px;
+			transition: all 0.3s ease-in-out;
+		}
+
+		header nav ul li a:hover {
+			background-color: rgba(255, 255, 255, 0.2);
+			color: #3498db;
+			transform: scale(1.05);
+		}
+
+		.dashboard {
+			background-color: white;
+			border-radius: 8px;
+			box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+			padding: 40px;
+		}
+
+		.dashboard h1 {
+			font-size: 2.5rem;
+			color: #333;
+			margin-bottom: 30px;
+			font-weight: 600;
+		}
+
+		.dashboard-content {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+			gap: 25px;
+		}
+
+		.section {
+			background-color: #ffffff;
+			padding: 25px;
+			border-radius: 8px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		}
+
+		h2 {
+			font-size: 1.5rem;
+			color: #2C3E50;
+			margin-bottom: 20px;
+			font-weight: 600;
+		}
+
+		p {
+			font-size: 1rem;
+			margin-bottom: 15px;
+			line-height: 1.6;
+		}
+
+		.section button {
+			background-color: #3498db;
+			color: white;
+			border: none;
+			padding: 14px 25px;
+			font-size: 1rem;
+			cursor: pointer;
+			border-radius: 5px;
+			transition: background-color 0.3s ease, transform 0.3s ease;
+		}
+
+		.section button:hover {
+			background-color: #2980b9;
+			transform: scale(1.05);
+		}
+
+		footer {
+			background-color: #333;
+			color: white;
+			text-align: center;
+			padding: 25px 40px;
+		}
+
+		.upcoming-elections ul {
+			list-style-type: none;
+			padding: 0;
+		}
+
+		.upcoming-elections li {
+			background-color: #ecf0f1;
+			padding: 15px;
+			border-radius: 6px;
+			margin-bottom: 20px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		}
+
+		.upcoming-elections li span {
+			color: #3498db;
+			font-weight: 600;
+		}
+
+		.hidden {
+			display: none;
+		}
+	</style>
+</head>
+
+<body>
+
+	<header>
+		<div class="logo">
+			<img src="images/Campuslogo.png" alt="CampusChoice Logo">
+		</div>
+		<nav>
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="results.html">Results</a></li>
+				<li><a href="profile.html">Profile</a></li>
+				<li><a href="logout.html">Logout</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main>
+		<section class="dashboard">
+			<h1>Welcome, <span id="userName">[User's Name]</span></h1>
+			<div class="dashboard-content">
+				<div class="section user-info">
+					<h2>Your Profile</h2>
+					<p><strong>Name:</strong> </p>
+					<p><strong>Email:</strong> </p>
+					<p><strong>Voter ID:</strong> </p>
+					<p><strong>Status:</strong> </p>
+				</div>
+
+				<div class="section voting-section">
+					<h2>Vote Now</h2>
+					<p><strong>Current Election</strong> <span id="electionTitle"></span></p>
+					<button id="voteButton">Start Voting</button>
+				</div>
+
+				<div class="section status-section">
+					<h2>Your Voting Status</h2>
+					<p><strong>Status:</strong> <span id="votingStatus">[Has Voted or Pending]</span></p>
+					<p><strong>Last Vote:</strong> <span id="lastVote">[Date of Last Vote]</span></p>
+					<p><strong>Vote Progress:</strong></p>
+					<progress value="50" max="100"></progress>
+				</div>
+
+				<div class="section upcoming-elections">
+					<h2>Upcoming Elections</h2>
+					<ul id="upcomingElectionsList"></ul>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<p>&copy; 2025 CampusChoice Voting System. All Rights Reserved.</p>
+		<a href="contact.html" id="Contact">Contact</a>
+	</footer>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', async function () {
+			const token = localStorage.getItem('authToken');
+			if (!token) {
+				window.location.href = 'login.html'; // Redirect to login if no token found
+				return;
+			}
+
+			// Fetch user data using the JWT token
+			try {
+				const response = await fetch('http://localhost:3006/profile', {
+					method: 'GET',
+					headers: {
+						'Authorization': `Bearer ${token}`,
+						'Content-Type': 'application/json'
+					}
+				});
+
+				if (response.ok) {
+					const profileData = await response.json();
+					document.getElementById('userName').textContent = profileData.full_name;
+					document.querySelector('.user-info').innerHTML = ` 
+						<p><strong>Name:</strong> ${profileData.full_name}</p>
+						<p><strong>Email:</strong> ${profileData.email}</p>
+						<p><strong>Voter ID:</strong> ${profileData.student_id}</p>
+						<p><strong>Status:</strong> ${profileData.status}</p>
+					`;
+
+				}
+			} catch (err) {
+				console.error('Error fetching user data:', err);
+				alert('Failed to load user data');
+			}
+
+			// Fetch upcoming elections data
+			try {
+				const response = await fetch('http://localhost:3006/elections', {
+					method: 'GET',
+					headers: {
+						'Content-Type': 'application/json'
+					}
+				});
+				const data = await response.json();
+				const electionsList = document.getElementById('upcomingElectionsList');
+				data.forEach(election => {
+					const li = document.createElement('li');
+					li.innerHTML = `<span>${election.title}</span> - ${election.election_date}`;
+					electionsList.appendChild(li);
+				});
+			} catch (err) {
+				console.error('Error fetching upcoming elections:', err);
+				alert('Failed to load upcoming elections');
+			}
+
+			// Vote button functionality
+			const voteButton = document.getElementById('voteButton');
+			voteButton.addEventListener('click', async function () {
+				console.log("Vote button clicked!");
+
+				// Make an API call to update the vote status before redirecting (assuming backend updates the status)
+				try {
+					const voteResponse = await fetch('http://localhost:3006/vote', {
+						method: 'POST',
+						headers: {
+							'Authorization': `Bearer ${token}`,
+							'Content-Type': 'application/json'
+						},
+						body: JSON.stringify({ electionId: 'yourElectionId', voteData: 'yourVoteData' }) // Pass the electionId or other data as required
+					});
+
+					if (voteResponse.ok) {
+						// After voting, update the status dynamically
+						const voteData = await voteResponse.json();
+						document.getElementById('votingStatus').textContent = 'Voted';
+
+
+						// Ensure the user status in the profile is updated as well
+						document.querySelector('.user-info').innerHTML = ` 
+							<p><strong>Name:</strong> ${voteData.full_name}</p>
+							<p><strong>Email:</strong> ${voteData.email}</p>
+							<p><strong>Voter ID:</strong> ${voteData.student_id}</p>
+							<p><strong>Status:</strong> Voted</p>
+						`;
+					}
+				} catch (err) {
+					console.error('Error while casting vote:', err);
+					alert('An error occurred while casting the vote');
+				}
+
+
+				window.location.href = 'supelection.html';
+			});
+		});
+	</script>
+</body>
+
+</html>

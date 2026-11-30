@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Voting System</title>
+	<style>
+		/* General Body Styles */
+		body {
+			font-family: 'Arial', sans-serif;
+			background-color: #e0f7fa;
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+		header {
+			width: 100%;
+			background: linear-gradient(45deg, #4CAF50, #388e3c);
+			color: white;
+			padding: 20px 0;
+			text-align: center;
+			font-size: 2.5rem;
+			font-weight: bold;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+			border-bottom: 5px solid #388e3c;
+		}
+		header h1 {
+			margin: 0;
+		}
+		nav {
+			background-color: #333;
+			padding: 12px 0;
+		}
+		nav ul {
+			list-style: none;
+			padding: 0;
+			text-align: center;
+			margin: 0;
+		}
+		nav ul li {
+			display: inline;
+			margin: 0 15px;
+		}
+		nav ul li a {
+			color: white;
+			text-decoration: none;
+			font-size: 1.2rem;
+		}
+		nav ul li a:hover {
+			color: #4CAF50;
+			text-decoration: underline;
+		}
+		footer {
+			width: 100%;
+			background-color: #333;
+			color: white;
+			text-align: center;
+			padding: 12px 0;
+			margin-top: auto;
+		}
+		.container {
+			text-align: center;
+			background-color: #ffffff;
+			padding: 40px;
+			box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+			border-radius: 20px;
+			width: 90%;
+			max-width: 700px;
+			margin: 40px auto;
+			background: linear-gradient(145deg, #f0f0f0, #ffffff);
+			border: 1px solid #ddd;
+			transform: scale(1);
+			transition: transform 0.3s ease-in-out;
+			max-height: 600px;
+			overflow-y: auto;
+		}
+		.container:hover {
+			transform: scale(1.05);
+		}
+		.candidate {
+			background-color: #fafafa;
+			padding: 20px;
+			margin: 20px 0;
+			border-radius: 12px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			transition: transform 0.3s ease;
+		}
+		.candidate:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+		}
+		.candidate button {
+			background-color: #4caf50;
+			color: white;
+			border: none;
+			padding: 14px 24px;
+			cursor: pointer;
+			border-radius: 5px;
+			font-size: 16px;
+			transition: background-color 0.3s ease;
+		}
+		.candidate button:hover {
+			background-color: #45a049;
+		}
+		.results {
+			margin-top: 20px;
+			background-color: #fafafa;
+			padding: 15px;
+			border-radius: 12px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			transition: transform 0.3s ease;
+		}
+		.results p {
+			font-size: 18px;
+			margin: 10px 0;
+		}
+		.progress-container {
+			width: 100%;
+			height: 15px;
+			background-color: #ddd;
+			border-radius: 8px;
+			margin-top: 10px;
+		}
+		.progress-bar {
+			height: 100%;
+			background-color: #4caf50;
+			border-radius: 8px;
+			width: 0;
+			transition: width 0.5s ease;
+		}
+		.percentage {
+			font-size: 16px;
+			margin-left: 10px;
+		}
+		@media screen and (max-width: 600px) {
+			nav ul li {
+				display: block;
+				margin: 10px 0;
+			}
+			.container {
+				width: 100%;
+				padding: 25px;
+			}
+			.candidate {
+				flex-direction: column;
+				text-align: left;
+			}
+			.candidate button {
+				width: 100%;
+				padding: 12px;
+				margin-top: 12px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Voting System</h1>
+	</header>
+	<nav>
+		<ul>
+			<li><a href="index.html">Home</a></li>
+			<li><a href="user.html">User Home</a></li>
+			<li><a href="admin.html">Admin Home</a></li>
+			<li><a href="about.html">About</a></li>
+			<li><a href="contact.html">Contact</a></li>
+			<li><a href="report.html">Winner</a></li>
+		</ul>
+	</nav>
+	<div class="container">
+		<h1>Vote for Your Favorite Candidate</h1>
+		<div id="candidates-list"></div>
+		<h2>Live Voting Results</h2>
+		<div id="results-list"></div>
+	</div>
+	<footer>
+		&copy; 2025 Voting System. All Rights Reserved.
+	</footer>
+
+	<script>
+		const ws = new WebSocket('ws://localhost:3022');  // Correct port for WebSocket
+		const candidatesList = document.getElementById('candidates-list');
+		const resultsList = document.getElementById('results-list');
+
+		// Fetch candidates from the backend API
+		async function fetchCandidates() {
+			try {
+				const response = await fetch('/vote');
+				const data = await response.json();
+				displayCandidates(data.candidates);
+			} catch (error) {
+				console.error('Error fetching candidates:', error);
+			}
+		}
+
+		// Display candidates with a "Vote" button for each
+		function displayCandidates(candidates) {
+			candidatesList.innerHTML = '';
+			candidates.forEach(candidate => {
+				const candidateDiv = document.createElement('div');
+				candidateDiv.classList.add('candidate');
+				candidateDiv.innerHTML = `
+					<span>${candidate.name} - Votes: <span id="votes-${candidate.id}">${candidate.vote_count}</span></span>
+					<button onclick="castVote(${candidate.id}, '${candidate.name}')">Vote</button>
+				`;
+				candidatesList.appendChild(candidateDiv);
+			});
+		}
+
+		// Function to cast a vote
+		function castVote(candidateId, candidateName) {
+			ws.send(JSON.stringify({ candidateId, candidateName }));
+			alert(`You voted for ${candidateName}`);
+		}
+
+		// WebSocket message listener for updates
+		ws.onmessage = (event) => {
+			const data = JSON.parse(event.data);
+			if (data.results) {
+				displayVotingResults(data.results);
+			}
+		};
+
+		// Update UI with live voting results
+		function displayVotingResults(results) {
+			resultsList.innerHTML = '';
+			let totalVotes = results.reduce((total, candidate) => total + candidate.vote_count, 0);
+			results.forEach(candidate => {
+				const resultDiv = document.createElement('div');
+				resultDiv.classList.add('results');
+				const percentage = totalVotes > 0 ? (candidate.vote_count / totalVotes) * 100 : 0;
+				resultDiv.innerHTML = `
+					<p>${candidate.name}: ${candidate.vote_count} votes</p>
+					<div class="progress-container">
+						<div class="progress-bar" style="width: ${percentage}%"></div>
+					</div>
+					<span class="percentage">${percentage.toFixed(2)}%</span>
+				`;
+				resultsList.appendChild(resultDiv);
+
+				const votesElement = document.getElementById(`votes-${candidate.id}`);
+				if (votesElement) {
+					votesElement.textContent = candidate.vote_count;
+				}
+			});
+		}
+
+		// Initially fetch candidates
+		fetchCandidates();
+	</script>
+</body>
+</html>

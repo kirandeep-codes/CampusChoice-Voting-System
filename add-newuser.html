@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusChoice Voting System - Add New User</title>
+    <style>
+        /* Styling goes here */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #007bff;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container h1 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CampusChoice Voting System</h1>
+    </header>
+
+    <div class="container">
+        <h1>Add New User</h1>
+        <form id="add-user-form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required placeholder="Enter username">
+            <div id="username-error" class="error"></div>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="Enter email address">
+            <div id="email-error" class="error"></div>
+
+            <label for="role">Role:</label>
+            <select id="role" name="role" required>
+                <option value="voter">Voter</option>
+                <option value="admin">Administrator</option>
+                <option value="moderator">Moderator</option>
+            </select>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required placeholder="Enter password">
+            <div id="password-error" class="error"></div>
+
+            <label for="confirm-password">Confirm Password:</label>
+            <input type="password" id="confirm-password" name="confirm-password" required placeholder="Confirm password">
+            <div id="confirm-password-error" class="error"></div>
+
+            <button type="submit">Add User</button>
+            <div id="success-message" class="success"></div>
+        </form>
+    </div>
+
+    <script>
+    document.getElementById('add-user-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        // Get form data
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const role = document.getElementById('role').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm-password').value;
+
+        // Clear previous error messages
+        const errors = document.querySelectorAll('.error');
+        errors.forEach(error => error.textContent = '');
+        document.getElementById('success-message').textContent = '';
+
+        let valid = true;
+
+        // Validate form data
+        if (username.length < 3) {
+            document.getElementById('username-error').textContent = 'Username must be at least 3 characters long.';
+            valid = false;
+        }
+
+        if (!/\S+@\S+\.\S+/.test(email)) {
+            document.getElementById('email-error').textContent = 'Please enter a valid email address.';
+            valid = false;
+        }
+
+        if (password.length < 6) {
+            document.getElementById('password-error').textContent = 'Password must be at least 6 characters long.';
+            valid = false;
+        }
+
+        if (password !== confirmPassword) {
+            document.getElementById('confirm-password-error').textContent = 'Passwords do not match.';
+            valid = false;
+        }
+
+        if (!valid) return;
+
+        // Send the form data to the backend
+        fetch('http://localhost:3016/add-newuser', {  // Full URL with port number
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                username,
+                email,
+                role,
+                password,
+                confirmPassword
+            })
+        })
+        .then(response => {
+            console.log('Response status:', response.status);  // Log the response status
+            return response.json();
+        })
+        .then(data => {
+            console.log('Response data:', data);  // Log the data received from backend
+            if (data.error) {
+                document.getElementById('success-message').textContent = '';
+                alert(data.error); // Display error message
+            } else {
+                document.getElementById('success-message').textContent = data.success;  // Display success message
+            }
+        })
+        .catch(err => {
+            console.error('Error during form submission:', err); // Log any error during fetch
+            alert('Error occurred during the form submission.');
+        });
+    });
+
+    </script>
+
+</body>
+
+</html>

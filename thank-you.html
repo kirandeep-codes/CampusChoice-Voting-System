@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Submission - CampusChoice Voting</title>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #4CAF50, #81C784);
+            color: #fff;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #2e7d32;
+            padding: 20px;
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Navbar Styles */
+        nav {
+            background-color: #388e3c;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 16px 30px;
+            color: #fff;
+            font-size: 16px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #2c6f2e;
+            transform: scale(1.05);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 70vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            color: #333;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            width: 60%;
+            text-align: center;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .container:hover {
+            transform: translateY(-10px);
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #388e3c;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #388e3c;
+            color: white;
+            padding: 14px 28px;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .button:hover {
+            background-color: #2c6f2e;
+            transform: scale(1.05);
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        footer a {
+            color: #81C784;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Layout */
+        @media screen and (max-width: 768px) {
+            .container {
+                width: 80%;
+            }
+
+            header {
+                font-size: 28px;
+            }
+
+            nav a {
+                font-size: 14px;
+                padding: 12px 20px;
+            }
+
+            .button {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        CampusChoice Voting System
+    </header>
+
+    <!-- Navbar Section -->
+    <nav>
+        <a href="dashboard.html">Home</a>
+        <a href="#submit-.html">Submit Vote</a>
+        <a href="results.html">View Results</a>
+    </nav>
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+        <div class="container">
+            <h1>Thank You for Voting!</h1>
+            <p>Your vote has been successfully submitted. We truly appreciate your participation in shaping the future of the campus community!</p>
+            
+            <!-- Navigation Buttons -->
+            <a href="results.html" class="button">View Results</a>
+            <br><br>
+            <a href="dashboard.html" class="button">Go to Homepage</a>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        &copy; 2025 CampusChoice Voting System | All Rights Reserved | <a href="privacy.html">Privacy Policy</a>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Manage Elections</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #1A1A2E;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 24px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header nav {
+            margin-top: 10px;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            margin: 0 20px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        header nav a:hover {
+            background-color: #1E3A8A;
+        }
+
+        /* Main Container */
+        .container {
+            width: 80%;
+            max-width: 1000px;
+            margin: 120px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #333;
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        /* Form Styles */
+        form {
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="datetime-local"],
+        textarea {
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="datetime-local"]:focus,
+        textarea:focus {
+            border-color: #1E3A8A;
+            box-shadow: 0 0 5px rgba(30, 58, 138, 0.6);
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            background-color: #1E3A8A;
+            color: white;
+            font-size: 16px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1A1A2E;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        table:hover {
+            transform: translateY(-10px);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            color: #333;
+            font-weight: bold;
+        }
+
+        td {
+            color: #555;
+            font-size: 14px;
+        }
+
+        td button {
+            background-color: #f44336;
+            color: white;
+            font-size: 14px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        td button:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Floating Action Button (FAB) */
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #1E3A8A;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .fab:hover {
+            background-color: #1A1A2E;
+            transform: scale(1.1);
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #1A1A2E;
+            color: white;
+            padding: 12px 0;
+            text-align: center;
+            font-size: 14px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Elections Management</h1>
+        <nav>
+            
+            <a href="admin-dashboard.html">Admin Dashboard</a>
+            <a href="admin_logout.html">Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Add New Election</h2>
+        <form id="addElectionForm">
+            <label for="election_name">Election Name:</label>
+            <input type="text" id="election_name" name="election_name" required>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea>
+
+            <label for="election_date">Election Date:</label>
+            <input type="datetime-local" id="election_date" name="election_date" required>
+
+            <button type="submit">Add Election</button>
+        </form>
+
+        <hr>
+
+        <h2>Existing Elections</h2>
+        <table id="electionTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Election Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Elections will be populated here dynamically -->
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        &copy; 2024 Campus Choice. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Fetch elections from backend
+        async function fetchElections() {
+            try {
+                const response = await fetch('http://localhost:3011/api/elections');
+                const elections = await response.json();
+
+                const tableBody = document.querySelector('#electionTable tbody');
+                tableBody.innerHTML = ''; // Clear existing rows
+
+                elections.forEach(election => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${election.election_name}</td>
+                        <td>${election.description}</td>
+                        <td>${new Date(election.election_date).toLocaleString()}</td>
+                        <td><button onclick="deleteElection(${election.id})">Delete</button></td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } catch (error) {
+                alert('Error loading elections.');
+                console.error(error);
+            }
+        }
+
+        // Delete election by id
+        async function deleteElection(id) {
+            try {
+                const response = await fetch(`http://localhost:3011/api/elections/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    alert('Election deleted successfully');
+                    fetchElections(); // Refresh the election list
+                } else {
+                    alert('Error deleting election');
+                }
+            } catch (error) {
+                alert('Error deleting election');
+                console.error(error);
+            }
+        }
+
+        // Add new election
+        document.getElementById('addElectionForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const election_name = document.getElementById('election_name').value;
+            const description = document.getElementById('description').value;
+            const election_date = document.getElementById('election_date').value;
+
+            if (!election_name || !description || !election_date) {
+                alert('All fields are required!');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3011/api/elections', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ election_name, description, election_date })
+                });
+
+                if (response.ok) {
+                    alert('Election added successfully');
+                    fetchElections(); // Refresh the election list
+                } else {
+                    alert('Error adding election');
+                }
+            } catch (error) {
+                alert('Error adding election');
+                console.error(error);
+            }
+        });
+
+        window.onload = fetchElections; // Load elections on page load
+    </script>
+</body>
+</html>

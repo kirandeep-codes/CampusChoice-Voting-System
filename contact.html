@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CampusChoice Voting - Login & Contact Us</title>
+	<style>
+	
+		/* General Styles */
+		body {
+			font-family: 'Roboto', sans-serif;
+			background: linear-gradient(135deg, #f4f4f9, #e0f7fa);
+			color: #333;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		header {
+			background-color: #1f3c6c;
+			color: white;
+			padding: 30px;
+			text-align: center;
+			border-bottom: 4px solid #0a2f5b;
+			box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+		}
+
+		h1, h2 {
+			margin: 0;
+			font-size: 2rem;
+			text-transform: uppercase;
+			letter-spacing: 1.5px;
+		}
+
+		/* Navigation Styles */
+		.nav-links {
+			list-style-type: none;
+			padding: 0;
+		}
+
+		.nav-links li {
+			display: inline;
+			margin: 0 10px;
+		}
+
+		.nav-links a {
+			color: white;
+			text-decoration: none;
+			font-weight: bold;
+			font-size: 1rem;
+		}
+
+		.nav-links a:hover {
+			color: #0cc4f3;
+		}
+
+		/* Form Styling */
+		.form-container {
+			width: 90%;
+			max-width: 600px;
+			margin: 30px auto;
+			padding: 30px;
+			background: #fff;
+			border-radius: 12px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+			transition: all 0.3s ease-in-out;
+		}
+
+		.form-container:hover {
+			transform: scale(1.02);
+			box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+		}
+
+		form {
+			display: flex;
+			flex-direction: column;
+		}
+
+		label {
+			margin-top: 15px;
+			font-size: 1.1rem;
+			font-weight: 600;
+			color: #333;
+		}
+
+		input, textarea {
+			padding: 15px;
+			margin: 10px 0;
+			border-radius: 8px;
+			border: 1px solid #ccc;
+			font-size: 16px;
+			transition: all 0.3s ease;
+		}
+
+		input:focus, textarea:focus {
+			border-color: #0cc4f3;
+			box-shadow: 0 0 10px rgba(12, 196, 243, 0.5);
+			outline: none;
+		}
+
+		textarea {
+			resize: vertical;
+			min-height: 120px;
+		}
+
+		button {
+			padding: 12px 20px;
+			background-color: #0cc4f3;
+			color: white;
+			border: none;
+			border-radius: 8px;
+			font-size: 1rem;
+			cursor: pointer;
+			transition: background-color 0.3s ease;
+		}
+
+		button:hover {
+			background-color: #08a0d3;
+		}
+
+		#errorMessage {
+			margin-top: 20px;
+			font-size: 18px;
+			font-weight: bold;
+			text-align: center;
+			color: #e74c3c;
+		}
+
+		.success {
+			color: #27ae60;
+			text-align: center;
+			font-weight: 600;
+			font-size: 1rem;
+			margin-top: 10px;
+		}
+
+		/* Footer Styles */
+		footer {
+			background-color: #1f3c6c;
+			color: white;
+			padding: 20px;
+			text-align: center;
+			margin-top: auto;  /* Ensures footer stays at the bottom */
+		}
+
+		footer a {
+			color: white;
+			text-decoration: none;
+			font-weight: bold;
+		}
+
+		footer a:hover {
+			color: #0cc4f3;
+		}
+
+		/* Animation for the form container */
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(20px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.form-container {
+			animation: fadeIn 0.5s ease-in-out;
+		}
+	
+	</style>
+</head>
+<body>
+
+	<!-- Header Section -->
+	<header>
+		<div>
+		<h1>CampusChoice Voting System
+			<br>Contact 
+		</h1>
+		</div>
+		<ul class="nav-links">
+			<li><a href="index.html">Home</a></li>
+			<li><a href="user.html">User</a></li>
+			<li><a href="admin.html">Admin</a></li>
+			<li><a href="faq.html" id="helpBtn">Help</a></li>
+			
+	</header>
+
+	<!-- Login Form -->
+	<section class="form-container">
+		<h2>Login</h2>
+		<form id="loginForm">
+			<label for="email">Email:</label>
+			<input type="email" id="email" name="email" required>
+
+			<label for="password">Password:</label>
+			<input type="password" id="password" name="password" required>
+
+			<button type="submit">Login</button>
+		</form>
+
+		<div id="loginResponseMessage"></div>
+	</section>
+
+	<!-- Contact Form -->
+	<section class="form-container">
+		<h2>Contact Us</h2>
+		<form id="contactForm">
+			<label for="name">Name:</label>
+			<input type="text" id="name" name="name" required>
+
+			<label for="email">Email:</label>
+			<input type="email" id="email" name="email" required>
+
+			<label for="message">Message:</label>
+			<textarea id="message" name="message" required></textarea>
+
+			<button type="submit">Send Message</button>
+		</form>
+
+		<div id="contactResponseMessage"></div>
+		<div class="error" id="authErrorMessage"></div>
+	</section>
+
+	<script>
+		// Handle login form submission
+		document.getElementById('loginForm').addEventListener('submit', function(event) {
+			event.preventDefault();
+
+			const email = document.getElementById('email').value;
+			const password = document.getElementById('password').value;
+
+			// Send login data to backend
+			fetch('http://localhost:3025/logins', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify({ email, password })
+			})
+			.then(response => response.json())
+			.then(data => {
+				if (data.token) {
+					// Store JWT token in localStorage
+					localStorage.setItem('jwtToken', data.token);
+					document.getElementById('loginResponseMessage').textContent = 'Login successful!';
+				} else {
+					document.getElementById('loginResponseMessage').textContent = data.message;
+				}
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				document.getElementById('loginResponseMessage').textContent = 'There was an error during login.';
+			});
+		});
+
+		// Handle contact form submission
+		document.getElementById('contactForm').addEventListener('submit', function(event) {
+			event.preventDefault();
+
+			const name = document.getElementById('name').value;
+			const email = document.getElementById('email').value;  // Corrected field
+			const message = document.getElementById('message').value;
+
+			// Get JWT token from localStorage
+			const token = localStorage.getItem('jwtToken');
+
+			if (!token) {
+				// If no JWT token, show an error
+				document.getElementById('authErrorMessage').textContent = 'You must be logged in to submit a form.';
+				return;
+			}
+
+			// Send contact form data to backend
+			fetch('http://localhost:3025/submit_contact_form', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					'Authorization': 'Bearer ' + token  // Send the JWT token
+				},
+				body: JSON.stringify({ name, email, message })
+			})
+			.then(response => response.json())
+			.then(data => {
+				document.getElementById('contactResponseMessage').textContent = data.message;
+				document.getElementById('contactForm').reset(); // Reset the form
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				document.getElementById('contactResponseMessage').textContent = 'There was an error submitting your message.';
+			});
+		});
+	</script>
+
+</body>
+</html>

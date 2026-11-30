@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - CampusChoice Online Voting System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #005b96;
+    padding: 20px 0;
+    text-align: center;
+}
+
+header h1 {
+    color: white;
+    font-size: 2.5rem;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Container for Main Content */
+.container {
+    width: 80%;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+/* Help Section Styles */
+.help-section {
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: #0077b6;
+    margin-top: 20px;
+}
+
+h4 {
+    margin-top: 15px;
+    color: #555;
+}
+
+ul {
+    list-style-type: disc;
+    margin-left: 20px;
+}
+
+ul li {
+    margin-bottom: 10px;
+}
+
+/* Accordion Styling */
+.accordion-item {
+    margin-top: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.accordion-header {
+    background-color: #e2e8f0;
+    padding: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.accordion-header:hover {
+    background-color: #cbd5e0;
+}
+
+.accordion-content {
+    display: none;
+    padding: 15px;
+    background-color: #f9fafb;
+    border-radius: 5px;
+    font-size: 0.95rem;
+}
+
+.accordion-content.active {
+    display: block;
+}
+
+.accordion-header i {
+    transition: transform 0.3s;
+}
+
+.accordion-header i.fa-chevron-up {
+    transform: rotate(180deg);
+}
+
+/* Footer Styles */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: relative;
+}
+
+footer p {
+    font-size: 0.85rem;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+    }
+
+    h2, h3 {
+        font-size: 1.5rem;
+    }
+}
+
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CampusChoice</h1>
+            <nav>
+                <a href="user.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="vote.html">Vote</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container help-section">
+            <h2>Welcome to the CampusChoice Help Page</h2>
+            <p>Need help? You're in the right place! Below are answers to common questions and guidance on using the system. If you're having trouble, feel free to reach out to us!</p>
+
+            <!-- Collapsible Sections for FAQs -->
+            <section class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Getting Started <i class="fas fa-chevron-down"></i></h3>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>1. How do I create an account?</h4>
+                        <p>Follow these steps to create an account and start voting:</p>
+                        <ul>
+                            <li>Go to the <strong>Sign Up</strong> page.</li>
+                            <li>Fill in your name, email, student ID, and password.</li>
+                            <li>Verify your email address via the confirmation email.</li>
+                            <li>Log in and start voting!</li>
+                        </ul>
+
+                        <h4>2. Forgot your password?</h4>
+                        <p>If you forget your password, simply reset it by following these steps:</p>
+                        <ul>
+                            <li>Click on the <strong>Forgot Password</strong> link.</li>
+                            <li>Enter your email address.</li>
+                            <li>Follow the reset link sent to your inbox.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Voting Process <i class="fas fa-chevron-down"></i></h3>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>1. How do I vote?</h4>
+                        <p>After logging in, follow these steps:</p>
+                        <ul>
+                            <li>Go to the <strong>Voting Section</strong>.</li>
+                            <li>Review the options and select your choice.</li>
+                            <li>Confirm your vote. A success message will appear!</li>
+                        </ul>
+
+                        <h4>2. Can I change my vote?</h4>
+                        <p>No, votes are final once submitted. Be sure to double-check before confirming.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Eligibility & Requirements <i class="fas fa-chevron-down"></i></h3>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>1. Who is eligible to vote?</h4>
+                        <p>Only enrolled students with a valid student ID are eligible. Make sure your account is verified.</p>
+
+                        <h4>2. Do I need special software?</h4>
+                        <p>No, CampusChoice is compatible with all modern browsers like Chrome, Firefox, Safari, and Edge.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Security & Privacy <i class="fas fa-chevron-down"></i></h3>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>1. Is my vote confidential?</h4>
+                        <p>Yes, all votes are encrypted and kept confidential.</p>
+
+                        <h4>2. How is my information handled?</h4>
+                        <p>Your information is securely stored and used only for verification and voting purposes.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Troubleshooting <i class="fas fa-chevron-down"></i></h3>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>1. Unable to log in?</h4>
+                        <p>Check your credentials and verify your account. Use the <strong>Forgot Password</strong> link if needed.</p>
+
+                        <h4>2. Website not loading?</h4>
+                        <ul>
+                            <li>Try refreshing the page.</li>
+                            <li>Clear your browser cache.</li>
+                            <li>Try a different device if the issue persists.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <h3>Contact Support</h3>
+            <p>If you still need assistance, reach out via:</p>
+            <ul>
+                <li><strong>Email:</strong> <a href="mailto:support@campuschoice.com">support@campuschoice.com</a></li>
+                <li><strong>Phone:</strong> +1-800-123-4567</li>
+                <li><strong>Live Chat:</strong> Available in the bottom-right corner of the site (9:00 AM - 5:00 PM).</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 CampusChoice. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i');
+            content.classList.toggle('active');
+            icon.classList.toggle('fa-chevron-up');
+        }
+    </script>
+</body>
+</html>

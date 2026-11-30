@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusChoice Voting System - Register</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 0;
+        }
+
+        header {
+            background-color: #0b3082;
+            padding: 15px 0;
+            color: white;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #06536e;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #175485;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #e7e709;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #e7e709;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #20168b;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CampusChoice Voting System</h1>
+        <nav>
+            <ul>
+                <li><a href="user.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>CampusChoice Voting System - Registration</h2>
+        <form id="registerForm" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+                <p id="errorFullName" class="error"></p>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+                <p id="errorEmail" class="error"></p>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+                <p id="errorPhone" class="error"></p>
+            </div>
+            <div class="form-group">
+                <label for="studentID">Student ID</label>
+                <input type="text" id="studentID" name="studentID" required>
+                <p id="errorStudentID" class="error"></p>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <p id="errorPassword" class="error"></p>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                <p id="errorConfirmPassword" class="error"></p>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 CampusChoice. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function validateForm() {
+            var fullName = document.getElementById("fullName").value;
+            var email = document.getElementById("email").value;
+            var phone = document.getElementById("phone").value;
+            var studentID = document.getElementById("studentID").value;
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+
+            var emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            var phoneRegex = /^[+]?[0-9]{10,15}$/;
+
+            // Clear previous error messages
+            document.getElementById("errorFullName").innerText = "";
+            document.getElementById("errorEmail").innerText = "";
+            document.getElementById("errorPhone").innerText = "";
+            document.getElementById("errorStudentID").innerText = "";
+            document.getElementById("errorPassword").innerText = "";
+            document.getElementById("errorConfirmPassword").innerText = "";
+
+            // Validation checks
+            if (fullName.trim() === "") {
+                document.getElementById("errorFullName").innerText = "Full Name is required.";
+                return false;
+            }
+
+            if (!email.match(emailRegex)) {
+                document.getElementById("errorEmail").innerText = "Please enter a valid email address.";
+                return false;
+            }
+
+            if (!phone.match(phoneRegex)) {
+                document.getElementById("errorPhone").innerText = "Phone number must be 10 to 15 digits.";
+                return false;
+            }
+
+            if (studentID.trim() === "") {
+                document.getElementById("errorStudentID").innerText = "Student ID is required.";
+                return false;
+            }
+
+            if (password.length < 6) {
+                document.getElementById("errorPassword").innerText = "Password must be at least 6 characters long.";
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById("errorConfirmPassword").innerText = "Passwords do not match.";
+                return false;
+            }
+
+            // Send data to backend
+            fetch('http://localhost:3001/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fullName, email, phone, studentID, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message === 'Registration successful!') {
+                    alert("Registration successful!");
+                    window.location.href = "login.html";
+                } else {
+                    alert("Error: " + data.message);
+                }
+            })
+            .catch(error => {
+                alert("An error occurred: " + error);
+            });
+
+            return false;
+        }
+    </script>
+</body>
+</html>

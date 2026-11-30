@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusChoice Voting Rules</title>
+    <style>
+        /* Basic Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #1b3178;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        header nav ul li {
+            margin: 0 15px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        header nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        h2 {
+            color: #0e1886;
+        }
+
+        .rules-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .rules-section li {
+            margin: 10px 0;
+        }
+
+        button {
+            background-color: #f6f610;
+            color: rgb(17, 16, 16);
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #e5d200; /* Darker yellow on hover */
+        }
+
+        #extra-info {
+            margin-top: 20px;
+            font-style: italic;
+            color: #666;
+        }
+
+        #confirmation {
+            color: green;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            background-color: #1c0b7d;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Mobile responsiveness */
+        @media screen and (max-width: 768px) {
+            header nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            header nav ul li {
+                margin-bottom: 10px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CampusChoice Voting System</h1>
+        <p>Voting Rules & Guidelines</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="rules-section">
+            <h2>Voting Rules</h2>
+            <ul>
+                <li>You must be a registered student at the university to vote.</li>
+                <li>Each student is allowed to vote once per election.</li>
+                <li>Voting can be done via the CampusChoice website or mobile app.</li>
+                <li>The election is anonymous and confidential.</li>
+                <li>Campaigning is allowed only in designated areas.</li>
+                <li>Only votes submitted by the election deadline will be counted.</li>
+                <li>All election-related activity is subject to the university's code of conduct.</li>
+            </ul>
+
+            <button id="more-info-btn">More Information</button>
+            <p id="extra-info" class="hidden">
+                You can view additional information about the election process, including the candidates and voting procedures, on the official voting page.
+                <br><br>
+                For more details, visit the <a href="faq.html" target="_blank">FAQ Page</a>.
+            </p>
+
+            <button id="accept-rules-btn">I Agree to the Rules</button>
+            <p id="confirmation" class="hidden">Thank you for agreeing to the voting rules!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 CampusChoice Voting System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get elements
+            const moreInfoBtn = document.getElementById('more-info-btn');
+            const extraInfo = document.getElementById('extra-info');
+            const acceptBtn = document.getElementById('accept-rules-btn');
+            const confirmation = document.getElementById('confirmation');
+
+            // Show extra information when the button is clicked
+            moreInfoBtn.addEventListener('click', function() {
+                extraInfo.classList.toggle('hidden');
+                if (extraInfo.classList.contains('hidden')) {
+                    moreInfoBtn.textContent = 'More Information';
+                } else {
+                    moreInfoBtn.textContent = 'Hide Information';
+                }
+            });
+
+            // Handle acceptance of the rules
+            acceptBtn.addEventListener('click', function() {
+                confirmation.classList.remove('hidden');
+                acceptBtn.disabled = true; // Disable the button once the rules are accepted
+                acceptBtn.textContent = 'You Have Accepted the Rules';
+            });
+        });
+    </script>
+</body>
+</html>

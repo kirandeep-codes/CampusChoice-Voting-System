@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusChoice Voting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav ul li {
+            display: inline-block;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #0056b3;
+            border-radius: 5px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: center;
+            border: 2px solid #007bff;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .candidates {
+            text-align: left;
+            margin-bottom: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .candidate {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+            transition: background-color 0.3s;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .candidate:hover {
+            background-color: #f1f1f1;
+        }
+
+        .candidate input[type="radio"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .candidate label {
+            font-weight: normal;
+            color: #555;
+        }
+
+        .vote-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .vote-button:hover {
+            background-color: #0056b3;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 14px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>CampusChoice Voting</h1>
+        <p>Make your voice heard. Vote for your favorite candidate now!</p>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Select your favorite candidate</h2>
+
+        <form id="vote-form">
+            <div class="candidates" id="candidates-list">
+                <!-- Dynamic candidate list will be populated here -->
+            </div>
+            <button type="submit" class="vote-button">Submit Your Vote</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 CampusChoice Voting System | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Fetch candidates from the backend (Port 3007)
+        fetch("http://127.0.0.1:3007/submit-candidate")
+            .then(response => response.json())
+            .then(candidates => {
+                const candidatesList = document.getElementById('candidates-list');
+                candidates.forEach(candidate => {
+                    const candidateElement = document.createElement('div');
+                    candidateElement.classList.add('candidate');
+                    candidateElement.id = `candidate${candidate.id}`;
+
+                    candidateElement.innerHTML = `
+                        <input type="radio" id="candidate${candidate.id}" name="candidate_id" value="${candidate.id}">
+                        <label for="candidate${candidate.id}">${candidate.name} (Votes: <span id="vote-count${candidate.id}">${candidate.position}</span>) - ${candidate.slogan}</label>
+                    `;
+                    candidatesList.appendChild(candidateElement);
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching candidates:', error);
+                alert("Failed to load candidate data. Please try again later.");
+            });
+
+        // Handle form submission for voting
+        const form = document.getElementById('vote-form');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevent the default form submission
+
+            const selectedCandidateId = document.querySelector('input[name="candidate_id"]:checked');
+            if (selectedCandidateId) {
+                const candidateId = selectedCandidateId.value;
+
+                const submitButton = form.querySelector('.vote-button');
+                submitButton.disabled = true;
+                submitButton.textContent = "Submitting...";
+
+                const bodyData = JSON.stringify({ candidate_id: candidateId, user_id: 1 }); // Example user_id = 1
+
+                fetch("http://127.0.0.1:3007/vote", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: bodyData
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.message === "Vote submitted successfully") {
+                            // Update the vote count on the frontend
+                            const voteCountElement = document.getElementById(`vote-count${candidateId}`);
+                            voteCountElement.textContent = data.candidate.vote_count; // Update the vote count
+
+                            alert("Vote submitted successfully!");
+                            window.location.href = "thank-you.html"; // Redirect to a thank-you page
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error submitting vote:', error);
+                        alert("There was an error submitting your vote. Please try again.");
+                        submitButton.textContent = "Submit Your Vote";
+                        submitButton.disabled = false;
+                    });
+            } else {
+                alert('Please select a candidate!');
+            }
+        });
+    </script>
+</body>
+
+</html>

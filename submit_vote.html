@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Vote - CampusChoice</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 30px;
+            color: #1E3A8A; /* Dark Blue */
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 16px;
+            color: #333;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select, button {
+            font-size: 16px;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+            color: #333;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus, button:focus {
+            border-color: #1E3A8A; /* Dark Blue */
+            outline: none;
+        }
+
+        button {
+            background-color: #1E3A8A; /* Dark Blue */
+            color: white;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1A1A2E; /* Dark Blue-Black */
+        }
+
+        footer {
+            position: absolute;
+            bottom: 10px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            select, button {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Submit Your Vote</h1>
+        <p>Select a candidate and submit your vote for the upcoming election.</p>
+
+        <!-- Vote Submission Form -->
+        <form id="voteForm">
+            <div class="form-group">
+                <label for="candidate">Choose a Candidate:</label>
+                <select id="candidate" name="candidate" required>
+                    <option value="" disabled selected>Select a candidate</option>
+                    <option value="1">Candidate A</option>
+                    <option value="2">Candidate B</option>
+                    <option value="3">Candidate C</option>
+                    <option value="4">Candidate D</option>
+                </select>
+            </div>
+
+            <button type="submit">Submit Vote</button>
+        </form>
+
+        <p id="confirmationMessage" style="display:none; color: green;">Your vote has been successfully submitted!</p>
+
+    </div>
+
+    <footer>
+        &copy; 2024 CampusChoice. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Handle vote form submission
+        document.getElementById('voteForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const candidate = document.getElementById('candidate').value;
+
+            try {
+                // Simulate an API call to submit the vote (replace with actual API call)
+                const response = await fetch('/submit-vote', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ candidate })
+                });
+
+                if (response.ok) {
+                    document.getElementById('confirmationMessage').style.display = 'block';
+                    document.getElementById('voteForm').reset();  // Reset the form after successful submission
+                } else {
+                    alert('Error submitting your vote. Please try again.');
+                }
+            } catch (error) {
+                alert('An error occurred. Please try again later.');
+            }
+        });
+    </script>
+
+</body>
+</html>

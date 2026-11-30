@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout - CampusChoice Admin</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #1E3A8A;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .button {
+            background-color: #1E3A8A;
+            color: white;
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #1A1A2E; /* Dark Blue-Black */
+        }
+
+        footer {
+            position: absolute;
+            bottom: 10px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>You have logged out successfully</h1>
+    <p>Thank you for using CampusChoice Admin Dashboard. Click the button below to return to the homepage.</p>
+    <button class="button" onclick="redirectHome()">Go to Homepage</button>
+
+    <footer>
+        &copy; 2024 CampusChoice. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Redirect to the homepage after logging out
+        function redirectHome() {
+            // Optionally, you can clear session data here if needed:
+            // sessionStorage.clear();
+            // localStorage.clear();
+
+            // Redirect to the homepage
+            window.location.href = 'index.html';  // Replace with your actual homepage URL
+        }
+
+        // Optional: Automatically redirect after 5 seconds
+        setTimeout(redirectHome, 5000);
+    </script>
+
+</body>
+</html>

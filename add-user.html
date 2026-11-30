@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add User</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #6d7fcc, #8390d3);
+            color: #333;
+        }
+
+        header {
+            background-color: #2f3b6e;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        header .logo h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        header nav ul {
+            display: flex;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav ul li {
+            margin: 0 15px;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        header nav a:hover {
+            color: #f1c40f;
+            transform: translateY(-3px);
+        }
+
+        header nav a.active {
+            color: #f1c40f;
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: white; /* Changed to white */
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"], input[type="email"], select {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus, input[type="email"]:focus, select:focus {
+            border-color: #6d7fcc;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #6d7fcc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #5c6cc7;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: #2f3b6e;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            button {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h1>Registration for new users</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="admin.html" class="active">Home</a></li>
+            <li><a href="/add-user.html">Add User</a></li>
+            <li><a href="users-list.html">Users List</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Register a New User</h1>
+    <form id="addUserForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Enter user's name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="Enter user's email">
+
+        <label for="status">Status</label>
+        <select id="status" name="status" required>
+            <option value="student">Student</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+
+        <button type="submit">Add User</button>
+    </form>
+
+    <div class="error" id="errorMessage"></div>
+</div>
+
+<footer>
+    <p>&copy; 2025 My Website. All rights reserved. | <a href="/privacy-policy.html">Privacy Policy</a></p>
+</footer>
+
+<script>
+    document.getElementById('addUserForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent default form submission
+
+        // Get form values
+        var name = document.getElementById('name').value;
+        var email = document.getElementById('email').value;
+        var status = document.getElementById('status').value;
+
+        // Validate inputs
+        if (!name || !email || !status) {
+            document.getElementById('errorMessage').textContent = "All fields are required!";
+            return;
+        }
+
+        // Prepare data to send to the backend
+        var userData = {
+            name: name,
+            email: email,
+            status: status
+        };
+
+        // Send data to backend (Node.js)
+        fetch('http://localhost:3000/add-user', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(userData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                document.getElementById('errorMessage').textContent = data.error;
+            } else {
+                alert('User added successfully!');
+                document.getElementById('addUserForm').reset(); // Reset form after submission
+            }
+        })
+        .catch(error => {
+            document.getElementById('errorMessage').textContent = 'Error: ' + error.message;
+        });
+    });
+</script>
+
+</body>
+</html>

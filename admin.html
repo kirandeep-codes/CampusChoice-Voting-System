@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Admin Dashboard - CampusChoice Voting System</title>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+	<!-- Font Awesome for Icons -->
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+	<style>
+		/* Global Styles */
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: url('images/Bgvs.jpg') no-repeat center center fixed;
+			background-size: cover;
+			color: #333;
+			line-height: 1.6;
+		}
+
+		header {
+			background-color: rgba(0, 91, 150, 0.85);
+			padding: 20px 0;
+			text-align: center;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		}
+
+		header h1 {
+			color: white;
+			font-size: 2.8rem;
+			font-weight: 600;
+		}
+
+		nav a {
+			color: white;
+			margin: 0 20px;
+			font-size: 1rem;
+			text-decoration: none;
+			font-weight: 600;
+			transition: color 0.3s;
+			display: inline-block;
+		}
+
+		nav a:hover, nav a.active {
+			color: #ffbb33; /* Active link color */
+		}
+
+		/* Dashboard Layout */
+		.container {
+			width: 80%;
+			margin: 30px auto;
+			max-width: 1200px;
+		}
+
+		.dashboard {
+			padding: 30px;
+			background-color: rgba(255, 255, 255, 0.9);
+			border-radius: 10px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+		}
+
+		h2 {
+			font-size: 2.4rem;
+			margin-bottom: 30px;
+			color: #333;
+		}
+
+		/* Overview Cards */
+		.overview-cards {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 30px;
+			margin-bottom: 40px;
+		}
+
+		.card {
+			background-color: #f1f5f9;
+			padding: 30px;
+			border-radius: 10px;
+			text-align: center;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+		}
+
+		.card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+		}
+
+		.card img {
+			width: 60px;
+			height: 60px;
+			margin-bottom: 20px;
+		}
+
+		.card h3 {
+			font-size: 1.8rem;
+			color: #005f9e;
+			margin-bottom: 10px;
+		}
+
+		.card p {
+			font-size: 2.2rem;
+			color: #333;
+			font-weight: bold;
+		}
+
+		/* Recent Activities Section */
+		.recent-activities ul {
+			list-style-type: none;
+			padding: 0;
+			margin-bottom: 40px;
+		}
+
+		.recent-activities li {
+			background-color: #ffffff;
+			margin-bottom: 15px;
+			padding: 15px;
+			border-radius: 8px;
+			display: flex;
+			align-items: center;
+			font-size: 1.1rem;
+			box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+		}
+
+		.recent-activities li i {
+			margin-right: 15px;
+			font-size: 1.4rem;
+			color: #0077b6;
+		}
+
+		/* Quick Actions Section */
+		.quick-actions {
+			margin-top: 40px;
+		}
+
+		.action-cards {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 30px;
+		}
+
+		.action-card {
+			background-color: #005f9e;
+			color: white;
+			padding: 25px;
+			border-radius: 8px;
+			text-align: center;
+			cursor: pointer;
+			font-size: 1.2rem;
+			transition: background-color 0.3s, transform 0.3s;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		}
+
+		.action-card:hover {
+			background-color: #003f72;
+			transform: translateY(-5px);
+		}
+
+		.action-card img {
+			width: 40px;
+			margin-right: 15px;
+		}
+
+		/* Footer */
+		footer {
+			background-color: #333;
+			color: white;
+			text-align: center;
+			padding: 20px;
+			position: relative;
+		}
+
+		footer p {
+			font-size: 1rem;
+			font-weight: 300;
+		}
+
+		/* Media Queries for Responsiveness */
+		@media (max-width: 768px) {
+			.container {
+				width: 90%;
+			}
+
+			.overview-cards {
+				grid-template-columns: 1fr 1fr;
+			}
+
+			.action-cards {
+				grid-template-columns: 1fr 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- Header -->
+	<header>
+		<div class="container">
+			<h1>CampusChoice Admin Dashboard</h1>
+			<nav>
+				<a href="admin_home.html" class="active">Home</a>
+				<a href="admin-login.html">Admin Login</a>
+				<a href="contact.html">Contact</a>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Main Content -->
+	<main>
+		<div class="container dashboard">
+			<!-- Overview Section -->
+			<div class="overview">
+				<h2>Dashboard Overview</h2>
+				<div class="overview-cards">
+					<div class="card">
+						<img src="images/user.png" alt="Total Users Icon">
+						<h3>Total Users</h3>
+						<p id="total-users">140</p>
+					</div>
+					<div class="card">
+						<img src="images/ovote.png" alt="Ongoing Elections Icon">
+						<h3>Ongoing Elections</h3>
+						<p id="ongoing-elections">3</p>
+					</div>
+					<div class="card">
+						<img src="images/upvote.png" alt="Upcoming Elections Icon">
+						<h3>Upcoming Elections</h3>
+						<p id="upcoming-elections">2</p>
+					</div>
+					<div class="card">
+						<img src="images/vit.png" alt="Total Votes Cast Icon">
+						<h3>Total Votes Cast</h3>
+						<p id="votes-cast">2000</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Recent Activities Section -->
+			<div class="recent-activities">
+				<h2>Recent Activities</h2>
+				<ul>
+					<li><i class="fas fa-user-check"></i> New user registered: John Doe</li>
+					<li><i class="fas fa-vote-yea"></i> Election for Student Council opened</li>
+					<li><i class="fas fa-check-circle"></i> Voting results for Faculty President announced</li>
+				</ul>
+			</div>
+
+			<!-- Quick Actions Section -->
+			<div class="quick-actions">
+				<h2>Quick Actions</h2>
+				<div class="action-cards">
+					<button onclick="window.location.href='#user_management'" class="action-card">
+						<img src="images/um.png" alt="Manage Users Icon">
+						<span>Manage Users</span>
+					</button>
+					<button onclick="window.location.href='#elections'" class="action-card">
+						<img src="images/em.png" alt="Manage Elections Icon">
+						<span>Manage Elections</span>
+					</button>
+					<button onclick="window.location.href='#results'" class="action-card">
+						<img src="images/res.png" alt="View Results Icon">
+						<span>View Results</span>
+					</button>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer>
+		<p>&copy; 2024 CampusChoice. All rights reserved.</p>
+	</footer>
+
+	<!-- Script to Simulate Data Updates -->
+	<script>
+		// Simulating dynamic data update
+		document.getElementById("total-users").textContent = "350";
+		document.getElementById("ongoing-elections").textContent = "3";
+		document.getElementById("upcoming-elections").textContent = "2";
+		document.getElementById("votes-cast").textContent = "2000";
+	</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Upcoming Elections</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+			background-color: #f4f4f4;
+			color: #333;
+		}
+		/* Header Styles */
+		header {
+			background: linear-gradient(to right, #007bff, #00bfff);
+			color: white;
+			text-align: center;
+			padding: 40px 20px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+		}
+		header h1 {
+			font-size: 3em;
+			font-weight: bold;
+			margin: 0;
+		}
+		header p {
+			font-size: 1.2em;
+			font-style: italic;
+		}
+		/* Elections Section */
+		.elections {
+			margin: 40px auto;
+			width: 90%;
+			max-width: 1200px;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+		}
+		.election-item {
+			background-color: #fff;
+			padding: 20px;
+			margin-bottom: 20px;
+			border-radius: 8px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+			width: 48%;
+			transition: transform 0.3s ease-in-out;
+			cursor: pointer;
+		}
+		.election-item:hover {
+			transform: translateY(-10px);
+		}
+		.election-item h2 {
+			margin: 0 0 10px;
+			color: #007bff;
+			font-size: 1.5em;
+		}
+		.election-item p {
+			margin: 5px 0;
+			font-size: 16px;
+		}
+		.election-item .date {
+			font-weight: bold;
+			color: #ff5733;
+		}
+		/* Footer Styles */
+		footer {
+			background-color: #007bff;
+			color: white;
+			padding: 20px 0;
+			text-align: center;
+			margin-top: 40px;
+		}
+		footer h2 {
+			margin: 0;
+			font-size: 1.8em;
+		}
+		footer p {
+			font-size: 1.2em;
+		}
+		footer .social-icons {
+			margin-top: 15px;
+		}
+		footer .social-icons a {
+			color: white;
+			text-decoration: none;
+			margin: 0 10px;
+			font-size: 1.5em;
+			transition: color 0.3s;
+		}
+		footer .social-icons a:hover {
+			color: #ffd700;
+		}
+		@media (max-width: 768px) {
+			.election-item {
+				width: 100%;
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- Header Section -->
+	<header>
+		<h1>Upcoming Elections</h1>
+		<p>Stay informed about important elections coming soon!</p>
+	</header>
+
+	<!-- Elections List -->
+	<section class="elections">
+		<ul id="elections-list">
+			<!-- Dynamic election items will be inserted here -->
+		</ul>
+	</section>
+
+	<!-- Footer Section -->
+	<footer>
+		<h2>Connect With Us</h2>
+		<p>Follow us on social media for the latest updates!</p>
+		<p>&copy; 2025 Upcoming Elections. All Rights Reserved.</p>
+	</footer>
+
+	<script>
+		// Function to fetch election data from the backend and display it
+		async function fetchElections() {
+			try {
+				const response = await fetch('http://localhost:5000/api/elections');
+				const elections = await response.json();
+
+				const electionsList = document.getElementById('elections-list');
+				electionsList.innerHTML = '';
+
+				elections.forEach(function(election) {
+					const electionItem = document.createElement('li');
+					electionItem.classList.add('election-item');
+					
+					electionItem.innerHTML = `
+					  <h2>${election.id}</h2>
+						<h2>${election.election_name}</h2>
+						<p><span class="date">Date:</span> ${election.election_date}</p>
+						<p><strong>Description:</strong> ${election.description}</p>
+					`;
+					
+					// Add click event to navigate to the voting page
+					electionItem.addEventListener('click', function() {
+						window.location.href = `vote.html?election_id=${election.id}`;
+					});
+					
+					electionsList.appendChild(electionItem);
+				});
+			} catch (error) {
+				console.error('Error fetching elections data:', error);
+			}
+		}
+
+		window.onload = fetchElections;
+	</script>
+</body>
+</html>
